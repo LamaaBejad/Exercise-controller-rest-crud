@@ -1,2 +1,2 @@
 ## Postman
-Import `day20-postman.json` into Postman to test all endpoints.
+All endpoints were tested in Postman. The collection is included in `day20-postman.json`.
