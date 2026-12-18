@@ -1,4 +1,4 @@
-package org.example.crud.Model;
+package org.example.controllerrestcrud.Model;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
