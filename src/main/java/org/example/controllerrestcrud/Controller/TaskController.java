@@ -67,7 +67,6 @@ public class TaskController {
                 result.add(task);
             }
         }
-
         return result;
     }
 }

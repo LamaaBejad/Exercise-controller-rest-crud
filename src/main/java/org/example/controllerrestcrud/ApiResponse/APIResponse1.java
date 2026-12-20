@@ -7,4 +7,5 @@ import lombok.Data;
 @AllArgsConstructor
 public class APIResponse1 {
     private String message;
+
 }
