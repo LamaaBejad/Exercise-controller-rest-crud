@@ -1,5 +1,6 @@
 package org.example.controllerrestcrud.Controller;
 
+import org.example.controllerrestcrud.ApiResponse.APIResponse2;
 import org.example.controllerrestcrud.Model.Task;
 import org.springframework.web.bind.annotation.*;
 
@@ -17,45 +18,45 @@ public class TaskController {
     }
 
     @PostMapping("/add")
-    public String addTask(@RequestBody Task task) {
+    public APIResponse2 addTask(@RequestBody Task task) {
         tasks.add(task);
-        return "task added";
+        return new APIResponse2("task added");
     }
 
     @PutMapping("/update/{id}")
-    public String updateTask(@PathVariable int id, @RequestBody Task task) {
+    public APIResponse2 updateTask(@PathVariable int id, @RequestBody Task task) {
         for (int i = 0; i < tasks.size(); i++) {
             if (tasks.get(i).getId() == id) {
                 tasks.set(i, task);
-                return "task updated";
+                return new APIResponse2("task updated");
             }
         }
-        return "task not found";
+        return new APIResponse2("task not found");
     }
 
     @DeleteMapping("/delete/{id}")
-    public String deleteTask(@PathVariable int id) {
+    public APIResponse2 deleteTask(@PathVariable int id) {
         for (int i = 0; i < tasks.size(); i++) {
             if (tasks.get(i).getId() == id) {
                 tasks.remove(i);
-                return "task deleted";
+                return new APIResponse2("task deleted");
             }
         }
-        return "task not found";
+        return new APIResponse2("task not found");
     }
 
     @PutMapping("/change-status/{id}")
-    public String changeStatus(@PathVariable int id) {
+    public APIResponse2 changeStatus(@PathVariable int id) {
         for (Task task : tasks) {
             if (task.getId() == id) {
                 task.setStatus(!task.isStatus());
                 if (task.isStatus()) {
-                    return "task is done";
+                    return new APIResponse2("task is done");
                 }
-                return "task is not done";
+                return new APIResponse2("task is not done");
             }
         }
-        return "task not found";
+        return new APIResponse2("task not found");
     }
 
     @GetMapping("/search/{title}")
